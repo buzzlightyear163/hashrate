@@ -1,0 +1,38 @@
+name: rig
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  mine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci --prefix engine --no-audit --no-fund
+      - name: Load state from the data branch
+        run: |
+          mkdir -p state
+          if git fetch -q origin data; then git archive origin/data | tar -x -C state; else echo "no data branch yet"; fi
+      - name: Run the rig
+        env:
+          RIG_KEY: ${{ secrets.RIG_KEY }}
+          RPC_URL: ${{ secrets.RPC_URL }}
+        run: node engine/rig.cjs state/rig.json
+      - name: Publish state to the data branch
+        run: |
+          cd state
+          git init -q && git checkout -q -b data
+          git add -A
+          git -c user.name="hashrate-rig" -c user.email="rig@users.noreply.github.com" commit -qm "rig run ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data

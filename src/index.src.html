@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HASHRATE · Mines every Bitcoin coin that bonds.</title>
+<meta name="description" content="Creator fees arrive as WBTC. The rig spends them on every coin paired with WBTC that bonds on pump.fun, bought straight in its WBTC pool. One buy, one block.">
+<meta property="og:title" content="HASHRATE · Mines every Bitcoin coin that bonds.">
+<meta property="og:description" content="Creator fees arrive as WBTC. The rig buys every WBTC coin that bonds on pump.fun, straight in its WBTC pool. One buy, one block.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#131415">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Martian";src:url(/fonts/martian.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-display:swap}
+:root{
+  --rig:#131415;--housing:#1B1C1E;--seam:#2C2E31;--alu:#E6E3DC;--dust:#8E8B84;--btc:#F7931A;--r:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--rig);color:var(--alu);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{font-family:"Archivo",system-ui,sans-serif;font-stretch:100%;font-weight:420;font-size:16px;line-height:1.5;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--btc);outline-offset:3px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.hash{font-family:"Martian",ui-monospace,monospace;font-stretch:87.5%;font-weight:400;letter-spacing:-.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* faceplate */
+.rig{position:relative;margin:14px;border:1px solid var(--seam);border-radius:14px;min-height:calc(100vh - 28px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 38%),var(--rig)}
+.screw{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a3c40,#1d1e20 70%);box-shadow:0 0 0 1px #0c0c0d inset;z-index:3}
+.screw::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:1px;background:#0e0f10;transform:rotate(-28deg)}
+.screw.tl{top:9px;left:9px}.screw.tr{top:9px;right:9px}.screw.bl{bottom:9px;left:9px}.screw.br{bottom:9px;right:9px}
+.plate{display:flex;align-items:center;gap:28px;padding:18px 34px;border-bottom:1px solid var(--seam);position:relative}
+.plate::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,#26282b 1.1px,transparent 1.4px);background-size:7px 7px;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 38%,#000 52%,#000 64%,transparent 78%);mask-image:linear-gradient(90deg,transparent 0,transparent 38%,#000 52%,#000 64%,transparent 78%)}
+.brand{display:flex;align-items:center;gap:12px;position:relative}
+.brand svg{width:30px;height:30px;display:block}
+.word{font-stretch:125%;font-weight:800;font-size:17px;letter-spacing:.06em}
+nav{display:flex;gap:26px;position:relative;font-size:14px;color:var(--dust)}
+nav a:hover{color:var(--alu)}
+.plate .end{margin-left:auto;display:flex;align-items:center;gap:12px;position:relative}
+.ca{display:flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 14px;border:1px solid var(--seam);border-radius:var(--r);background:var(--housing);font-size:13px;min-width:0}
+.ca b{font-weight:600;color:var(--dust)}
+.ca .hash{color:var(--alu);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ca button{all:unset;cursor:pointer;flex:none;height:28px;padding:0 10px;border-radius:4px;background:#25272a;color:var(--alu);font-size:12px;font-weight:600}
+.ca button:hover{background:#2f3135}
+.ca button:focus-visible{outline:2px solid var(--btc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:var(--r);font-weight:650;font-size:14px;letter-spacing:.005em;transition:background .15s,border-color .15s;white-space:nowrap}
+.btn.go{background:var(--btc);color:#1a0f02}
+.btn.go:hover{background:#ffa53d}
+.btn.line{border:1px solid var(--seam);color:var(--alu)}
+.btn.line:hover{border-color:#44474c}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:56px;padding:46px 34px 30px 52px;align-items:start}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--dust);margin-bottom:24px}
+.led{width:8px;height:8px;border-radius:50%;background:var(--btc);box-shadow:0 0 0 3px rgba(247,147,26,.16),0 0 14px rgba(247,147,26,.7)}
+h1{font-stretch:125%;font-weight:780;font-size:clamp(44px,5.2vw,78px);line-height:.98;letter-spacing:-.018em;max-width:11ch}
+.sub{margin-top:24px;max-width:47ch;font-size:18px;line-height:1.55;color:#c9c6bf}
+.ctas{display:flex;gap:12px;margin-top:28px}
+.ctas .btn{height:48px;padding:0 22px;font-size:15px}
+.ca-m{display:none;margin-top:12px;height:46px}
+.meters{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--seam);border-radius:10px;background:var(--housing)}
+.meter{padding:16px 18px 18px;min-width:0}
+.meter+.meter{border-left:1px solid var(--seam)}
+.meter dt{font-size:13px;color:var(--dust)}
+.meter dd{margin-top:8px;font-stretch:112%;font-weight:600;font-size:26px;letter-spacing:.01em;white-space:nowrap}
+.meter dd .z{color:#3d3f43}
+.meter dd small{font-size:13px;font-weight:500;color:var(--dust);margin-left:6px;font-stretch:100%}
+
+/* hashboard */
+.board{border:1px solid var(--seam);border-radius:12px;background:var(--housing);position:relative;overflow:hidden;margin-top:6px}
+.board-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 20px 14px;border-bottom:1px solid var(--seam)}
+.board-head h2{font-stretch:112%;font-weight:650;font-size:15px;letter-spacing:.01em}
+.board-head p{font-size:13px;color:var(--dust)}
+.legend{display:flex;gap:16px;padding:12px 20px 0;font-size:12px;color:var(--dust)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.k-next{background:var(--btc)}.k-off{background:#2a2c2f}.k-old{border:1px dashed #4a4d52}.k-done{background:#3b2a14;box-shadow:inset 0 0 0 1px var(--btc)}
+.sockets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 9px;padding:16px 20px 18px;position:relative;overflow:hidden}
+.chip{position:relative;aspect-ratio:1/.78;border-radius:7px;padding:9px 10px 8px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;background:#202124;box-shadow:inset 0 0 0 1px #2b2d30;transition:box-shadow .2s}
+.chip::before,.chip::after{content:"";position:absolute;left:14%;right:14%;height:3px;background:repeating-linear-gradient(90deg,#3a3c40 0 4px,transparent 4px 9px)}
+.chip::before{top:-3px}.chip::after{bottom:-3px}
+a.chip:hover{box-shadow:inset 0 0 0 1px #4a4d52}
+.chip .t{font-stretch:86%;font-weight:680;font-size:13.5px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .m{font-size:11px;line-height:1.25;color:var(--dust)}
+.chip.off .t{color:#a29f98}
+.chip.old{background:transparent;box-shadow:inset 0 0 0 1px #33353a}
+.chip.old .t{color:#6f6c66}.chip.old .m{color:#5d5b56}
+.chip.next{background:linear-gradient(160deg,#ffae4a 0%,var(--btc) 55%,#d97a0c 100%);box-shadow:0 0 0 1px #ffb257 inset,0 0 26px rgba(247,147,26,.35);color:#1a0f02}
+.chip.next .m{color:#4a2a05}
+.chip.next::before,.chip.next::after{background:repeating-linear-gradient(90deg,#c9760e 0 4px,transparent 4px 9px)}
+.chip.done{background:#2a1f12;box-shadow:inset 0 0 0 1px var(--btc)}
+.chip.done .t{color:var(--btc)}
+.chip.empty{background:transparent;box-shadow:inset 0 0 0 1px #232528}
+.chip.empty::before,.chip.empty::after{background:repeating-linear-gradient(90deg,#26282b 0 4px,transparent 4px 9px)}
+.scan{position:absolute;top:0;bottom:0;width:2px;left:-10px;pointer-events:none;z-index:2;background:var(--btc);opacity:0;box-shadow:0 0 18px 4px rgba(247,147,26,.35);animation:scan 8s cubic-bezier(.45,0,.2,1) 1.2s infinite}
+@keyframes scan{0%{left:-10px;opacity:0}6%{opacity:.75}52%{opacity:.75}58%,100%{left:calc(100% + 10px);opacity:0}}
+.rule{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 18px;border-top:1px solid var(--seam);font-size:12.5px;color:var(--dust)}
+.rule span{padding:4px 9px;border-radius:999px;background:#232528;color:#bdbab3}
+.rule em{font-style:normal;color:var(--dust);margin-right:4px;align-self:center}
+
+/* block tape */
+.tape{border-top:1px solid var(--seam);padding:16px 34px 18px 52px;display:flex;align-items:stretch;overflow:hidden;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent)}
+.tape-label{flex:none;width:150px;padding-right:20px;display:flex;flex-direction:column;justify-content:center}
+.tape-label b{font-stretch:112%;font-weight:650;font-size:15px}
+.tape-label span{font-size:12.5px;color:var(--dust)}
+.chain{display:flex;align-items:center;min-width:0;flex:1;overflow:hidden}
+.block{flex:none;width:230px;border:1px solid var(--seam);border-radius:8px;padding:11px 14px;background:var(--housing);position:relative;display:block}
+.block .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.block .h b{font-stretch:125%;font-weight:750;font-size:14px;letter-spacing:.02em}
+.block .h span{font-size:12px;color:var(--dust);white-space:nowrap}
+.block p{margin-top:4px;font-size:13px;color:#c9c6bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.block.mined{border-color:rgba(247,147,26,.4)}
+.block.mined .h b{color:var(--btc)}
+a.block:hover{border-color:var(--btc)}
+.block.next{border-color:rgba(247,147,26,.55);box-shadow:0 0 0 1px rgba(247,147,26,.25) inset}
+.block.next .h span{color:var(--btc)}
+.block.wait{border-style:dashed;background:transparent}
+.block.wait p{color:var(--dust)}
+.link{flex:none;width:34px;height:2px;background:repeating-linear-gradient(90deg,#3a3c40 0 5px,transparent 5px 9px)}
+
+/* sections below the fold */
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+section.band{padding:96px 0 0}
+.band-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:32px}
+.band-head h2{font-stretch:125%;font-weight:760;font-size:clamp(30px,3.4vw,46px);line-height:1.02;letter-spacing:-.012em}
+.band-head p{color:#bdbab3;max-width:52ch;font-size:16.5px}
+.panel{border:1px solid var(--seam);border-radius:12px;background:var(--housing);overflow:hidden}
+
+/* blocks feed */
+.feed{width:100%;border-collapse:collapse}
+.feed th{font-weight:500;font-size:12.5px;color:var(--dust);text-align:left;padding:14px 20px;border-bottom:1px solid var(--seam)}
+.feed td{padding:15px 20px;border-bottom:1px solid #242629;font-size:14.5px;vertical-align:middle}
+.feed tr:last-child td{border-bottom:0}
+.feed .n{font-stretch:125%;font-weight:750;color:var(--btc);white-space:nowrap}
+.feed .c b{font-weight:650}
+.feed .c .hash{display:block;font-size:11px;color:var(--dust);margin-top:2px}
+.feed .r{text-align:right;white-space:nowrap}
+.feed a.tx{color:var(--alu);border-bottom:1px solid #4a4d52}
+.feed a.tx:hover{border-color:var(--btc)}
+.empty-state{padding:34px 24px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.empty-state .cube{width:54px;height:54px;border:1px dashed #4a4d52;border-radius:8px;display:grid;place-items:center;font-stretch:125%;font-weight:750;color:var(--dust)}
+.empty-state b{display:block;font-size:16px;font-weight:650}
+.empty-state p{color:var(--dust);font-size:14.5px;margin-top:2px;max-width:60ch}
+
+/* rule console */
+.console{width:100%;border-collapse:collapse}
+.console th{font-weight:500;font-size:12.5px;color:var(--dust);text-align:left;padding:14px 16px;border-bottom:1px solid var(--seam);white-space:nowrap}
+.console td{padding:13px 16px;border-bottom:1px solid #242629;font-size:14px;white-space:nowrap}
+.console tr:last-child td{border-bottom:0}
+.console td.k b{font-weight:650}
+.console td.k .hash{display:block;font-size:10.5px;color:var(--dust);margin-top:2px}
+.console .ok{color:var(--alu)}
+.console .no{color:#6f6c66;text-decoration:line-through;text-decoration-color:#4a4d52}
+.console .v{font-weight:650}
+.console .v.next{color:var(--btc)}
+.console .v.done{color:var(--btc)}
+.console .v.off{color:var(--dust);font-weight:500}
+.console tr.is-next td{background:rgba(247,147,26,.05)}
+.foot-note{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid var(--seam);font-size:12.5px;color:var(--dust)}
+.scroll-x{overflow-x:auto}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--seam);border-radius:12px;overflow:hidden;background:var(--housing)}
+.step{padding:28px 26px 30px;position:relative}
+.step+.step{border-left:1px solid var(--seam)}
+.step .no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:7px;border:1px solid var(--seam);font-stretch:125%;font-weight:750;font-size:14px;color:var(--btc);margin-bottom:22px}
+.step h3{font-stretch:112%;font-weight:680;font-size:19px;line-height:1.2;margin-bottom:10px}
+.step p{color:#bdbab3;font-size:15px;max-width:38ch}
+.step .wire{position:absolute;top:44px;right:-18px;width:34px;height:2px;z-index:2;background:repeating-linear-gradient(90deg,var(--btc) 0 5px,transparent 5px 9px);opacity:.7}
+
+/* wallet + faq */
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px}
+.wallet{padding:26px 26px 28px}
+.wallet h3,.faq h3{font-stretch:112%;font-weight:680;font-size:19px;margin-bottom:8px}
+.wallet p{color:#bdbab3;font-size:15px}
+.addr{margin-top:20px;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border:1px solid var(--seam);border-radius:8px;background:#17181a;min-width:0}
+.addr .hash{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.addr a,.addr button{all:unset;cursor:pointer;flex:none;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:4px;background:#25272a}
+.addr a:hover,.addr button:hover{background:#2f3135}
+.wallet dl{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--seam)}
+.wallet dl div{padding:14px 0 0}
+.wallet dt{font-size:12.5px;color:var(--dust)}
+.wallet dd{font-stretch:112%;font-weight:600;font-size:20px;margin-top:4px}
+.faq{padding:10px 26px}
+.faq details{border-bottom:1px solid #26282b}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:17px 0;font-weight:600;font-size:15.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--dust);font-weight:400;font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:#bdbab3;font-size:15px;padding:0 0 18px;max-width:62ch}
+
+/* footer */
+.foot{margin-top:110px;border-top:1px solid var(--seam)}
+.foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:28px;padding-bottom:40px;flex-wrap:wrap}
+.foot .links{display:flex;gap:22px;font-size:14px;color:var(--dust)}
+.foot .links a:hover{color:var(--alu)}
+.foot small{display:block;color:#6f6c66;font-size:12.5px;margin-top:6px;max-width:70ch}
+
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr;gap:40px;padding:44px 24px 32px}
+  nav{display:none}
+  .band-head{grid-template-columns:1fr;gap:12px}
+  .steps{grid-template-columns:1fr}
+  .step+.step{border-left:0;border-top:1px solid var(--seam)}
+  .step .wire{display:none}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .rig{margin:8px;border-radius:12px}
+  .plate{padding:14px 18px;gap:14px}
+  .plate .ca{display:none}
+  .word{font-size:15px}
+  .hero{padding:34px 18px 26px}
+  .sub{font-size:16.5px}
+  .ctas{flex-direction:column}
+  .ca-m{display:flex}
+  .meters{grid-template-columns:1fr;margin-top:28px}
+  .meter{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 16px}
+  .meter dd{margin-top:0;font-size:19px}
+  .meter+.meter{border-left:0;border-top:1px solid var(--seam)}
+  .sockets{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px}
+  .chip.empty{display:none}
+  .legend{flex-wrap:wrap;padding:12px 14px 0}
+  .board-head{flex-direction:column;gap:4px;padding:16px 14px 12px}
+  .tape{padding:16px 18px;flex-direction:column;gap:12px}
+  .tape-label{width:auto}
+  .chain{overflow-x:auto}
+  .wrap{padding:0 18px}
+  section.band{padding-top:72px}
+  .feed thead{display:none}
+  .feed tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:14px 16px;border-bottom:1px solid #242629}
+  .feed td{padding:0;border:0}
+  .feed td.amt{grid-column:2/4;text-align:left}
+  .feed td.when{grid-column:1/4;color:var(--dust);font-size:12.5px}
+  .wallet,.faq{padding-left:18px;padding-right:18px}
+  .empty-state{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.scan{animation:none;display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="rig">
+  <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+  <header class="plate">
+    <a class="brand" href="/" aria-label="HASHRATE home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#8E8B84"><rect x="9" y="1" width="2" height="4" rx=".6"/><rect x="15" y="1" width="2" height="4" rx=".6"/><rect x="21" y="1" width="2" height="4" rx=".6"/><rect x="9" y="27" width="2" height="4" rx=".6"/><rect x="15" y="27" width="2" height="4" rx=".6"/><rect x="21" y="27" width="2" height="4" rx=".6"/><rect x="1" y="9" width="4" height="2" rx=".6"/><rect x="1" y="21" width="4" height="2" rx=".6"/><rect x="27" y="9" width="4" height="2" rx=".6"/><rect x="27" y="21" width="4" height="2" rx=".6"/></g><rect x="4" y="4" width="24" height="24" rx="5" fill="#F7931A"/><g fill="#131415"><rect x="9" y="9" width="3.6" height="14" rx=".8"/><rect x="19.4" y="9" width="3.6" height="14" rx=".8"/><rect x="13.6" y="14.4" width="4.8" height="3.2" rx=".6"/></g></svg>
+      <span class="word">HASHRATE</span>
+    </a>
+    <nav aria-label="Sections"><a href="#blocks">Blocks</a><a href="#rule">Rule</a><a href="#how">How it works</a><a href="#rig">Rig wallet</a><a href="#faq">FAQ</a></nav>
+    <div class="end">
+      <div class="ca"><b>CA</b><span class="hash" data-ca>set at launch</span><button type="button" data-copy="ca">Copy</button></div>
+      <a class="btn go" data-buy href="https://pump.fun" target="_blank" rel="noopener">Buy $HASHRATE</a>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div>
+      <p class="status"><span class="led"></span>Rig live on pump.fun, paired with WBTC</p>
+      <h1>Mines every Bitcoin coin that bonds.</h1>
+      <p class="sub">Creator fees arrive as WBTC. The rig spends them on every coin paired with WBTC that bonds on pump.fun, bought straight in its own WBTC pool. One buy, one block.</p>
+      <div class="ctas">
+        <a class="btn go" data-buy href="https://pump.fun" target="_blank" rel="noopener">Buy $HASHRATE</a>
+        <a class="btn line" href="#rule">How the rig picks</a>
+      </div>
+      <div class="ca ca-m"><b>CA</b><span class="hash" data-ca>set at launch</span><button type="button" data-copy="ca">Copy</button></div>
+      <dl class="meters">
+        <div class="meter"><dt>WBTC in from fees</dt><dd class="num" id="m-fees"></dd></div>
+        <div class="meter"><dt>Blocks mined</dt><dd class="num" id="m-blocks"></dd></div>
+        <div class="meter"><dt>Sats deployed</dt><dd class="num" id="m-sats"></dd></div>
+      </dl>
+    </div>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">Every WBTC bond, last 72 hours</h2>
+        <p id="board-meta">Reading the chain…</p>
+      </div>
+      <div class="legend" aria-hidden="true"><span><i class="k-next"></i>Passes the rule</span><span><i class="k-done"></i>Mined</span><span><i class="k-off"></i>Filtered out</span><span><i class="k-old"></i>Bonded over 24 h ago</span></div>
+      <div class="sockets" id="sockets"></div>
+      <div class="rule"><em>Rule</em><span>Paired with WBTC</span><span>Bonded in the last 24 h</span><span>Organic score 55+</span><span>Liquidity over $10k</span><span>Market cap over $50k</span><span>Never bought before</span></div>
+    </section>
+  </main>
+
+  <footer class="tape">
+    <div class="tape-label"><b>Block tape</b><span>One buy, one block</span></div>
+    <div class="chain" id="chain"></div>
+  </footer>
+</div>
+
+<section class="band" id="blocks">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>Every block the rig has mined</h2>
+      <p>A block is one buy. Each row is a coin paired with WBTC, the sats the rig paid for it in its WBTC pool, and the transaction on Solscan.</p>
+    </div>
+    <div class="panel" id="feed"></div>
+  </div>
+</section>
+
+<section class="band" id="rule">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>Today's WBTC bonds, run through the rule</h2>
+      <p>Every coin paired with WBTC that bonded on pump.fun in the last 72 hours. A coin gets a block only if it passes every check. Copies with a borrowed name rarely get past the organic score.</p>
+    </div>
+    <div class="panel">
+      <div class="scroll-x"><table class="console num" id="console"><thead><tr><th>Coin</th><th>Bonded</th><th>Organic score</th><th>Liquidity</th><th>Market cap</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+      <div class="foot-note"><span id="console-src">Live from Jupiter and GeckoTerminal</span><span>Liquidity and market cap shown in BTC</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>How the rig mines</h2>
+      <p>Everything is earned in BTC and spent in BTC. SOL is only used for network fees.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="no">1</span><h3>Fees arrive in WBTC</h3><p>$HASHRATE is paired with WBTC on pump.fun, and pump.fun pays fees in the pair asset. Every trade in $HASHRATE leaves its creator fee in WBTC.</p><i class="wire" aria-hidden="true"></i></div>
+      <div class="step"><span class="no">2</span><h3>The rig claims and splits</h3><p>Every few minutes the rig claims those fees and splits them evenly across the coins that pass the rule and have never been bought.</p><i class="wire" aria-hidden="true"></i></div>
+      <div class="step"><span class="no">3</span><h3>It buys in the WBTC pool</h3><p>Each buy goes through Jupiter, forced straight into the coin's own WBTC pool on PumpSwap. The buy is logged as a block with its Solscan link.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rig">
+  <div class="wrap split">
+    <div class="panel wallet">
+      <h3>The rig wallet</h3>
+      <p>One public wallet claims the fees and makes every buy. Check every block against it on Solscan.</p>
+      <div class="addr"><span class="hash" data-rig>set at launch</span><button type="button" data-copy="rig">Copy</button><a data-rig-link href="https://solscan.io" target="_blank" rel="noopener">Solscan</a></div>
+      <dl class="num">
+        <div><dt>WBTC claimed</dt><dd id="w-fees">0 sats</dd></div>
+        <div><dt>Coins mined</dt><dd id="w-coins">0</dd></div>
+      </dl>
+    </div>
+    <div class="panel faq" id="faq">
+      <details open><summary>Why pair with WBTC?</summary><p>pump.fun pays creator fees in whatever a coin is paired with. Paired with WBTC, $HASHRATE earns BTC, and the rig spends BTC on the Bitcoin coins that bond. Nothing is swapped through SOL on the way.</p></details>
+      <details><summary>What does the rig buy?</summary><p>Only coins paired with WBTC that bonded on pump.fun in the last 24 hours, with an organic score of 55 or more, more than $10k of liquidity and a market cap over $50k. Each coin is bought once.</p></details>
+      <details><summary>How big is each block?</summary><p>When the rig runs, it splits the WBTC it holds evenly across every coin that passes the rule at that moment. More volume in $HASHRATE means bigger blocks.</p></details>
+      <details><summary>Why buy in the coin's own WBTC pool?</summary><p>Jupiter would sometimes route through SOL. The rig forces the direct route, so every buy lands as BTC in the pool that the Bitcoin meta trades in.</p></details>
+      <details><summary>What is live here?</summary><p>All of it. The bonds come from Jupiter and GeckoTerminal, every buy is a real transaction you can open on Solscan, and the rig wallet is public. "Mining" is just our word for a buy.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <span class="word">HASHRATE</span>
+      <small>A memecoin with a buy engine. Nothing here is financial advice. Coins paired with WBTC are high risk and can go to zero.</small>
+    </div>
+    <div class="links"><a data-x href="https://x.com" target="_blank" rel="noopener">X</a><a data-buy href="https://pump.fun" target="_blank" rel="noopener">pump.fun</a><a data-rig-link href="https://solscan.io" target="_blank" rel="noopener">Rig on Solscan</a><a href="https://github.com/__REPO__" target="_blank" rel="noopener">Engine code</a></div>
+  </div>
+</footer>
+
+<script>
+const CONFIG = {
+  ca: "",            // $HASHRATE mint, set at launch
+  rig: "",           // rig wallet (creator), set at launch
+  x: "",             // X profile URL
+  repo: "__REPO__",
+  data: "https://raw.githubusercontent.com/__REPO__/data/rig.json",
+};
+const WBTC = "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh";
+const RULE = { maxAgeH: 24, minOrg: 55, minLiq: 10000, minMcap: 50000 };
+const SNAP = /*SNAP*/null/*END*/;
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const short = a => a ? a.slice(0, 4) + "…" + a.slice(-4) : "";
+const sats = n => Math.round(n).toLocaleString("en-US").replace(/,/g, " ");
+let btcUsd = SNAP?.btcUsd || 0;
+const btc = usd => { const v = usd / btcUsd; return (v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toFixed(3)) + " BTC" };
+const ago = h => h < 1 ? Math.max(1, Math.round(h * 60)) + " min ago" : Math.round(h) + " h ago";
+const odo = (n, width) => { const s = String(Math.round(n)).padStart(width, "0"); const firstSig = s.search(/[1-9]/); let i = 0, out = ""; for (const ch of s.replace(/\B(?=(\d{3})+(?!\d))/g, " ")) { if (ch === " ") { out += " "; continue } const idx = i++; out += (firstSig === -1 ? idx < s.length - 1 : idx < firstSig) ? `<span class="z">${ch}</span>` : ch } return out };
+
+/* ---------- config into the page ---------- */
+function applyConfig() {
+  if (CONFIG.ca) { $$("[data-ca]").forEach(e => e.textContent = CONFIG.ca); $$("[data-buy]").forEach(a => a.href = "https://pump.fun/coin/" + CONFIG.ca) }
+  if (CONFIG.rig) { $$("[data-rig]").forEach(e => e.textContent = CONFIG.rig); $$("[data-rig-link]").forEach(a => a.href = "https://solscan.io/account/" + CONFIG.rig) }
+  if (CONFIG.x) $$("[data-x]").forEach(a => a.href = CONFIG.x);
+  $$("[data-copy]").forEach(b => b.addEventListener("click", () => {
+    const v = CONFIG[b.dataset.copy]; if (!v) return;
+    navigator.clipboard.writeText(v).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1400) });
+  }));
+}
+
+/* ---------- reading the chain ---------- */
+async function getJSON(url, ms = 9000) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, { signal: c.signal, headers: { accept: "application/json" } }); if (!r.ok) throw new Error(r.status); return await r.json() } finally { clearTimeout(t) }
+}
+async function scanBonds() {
+  const pools = [];
+  for (let p = 1; p <= 3; p++) {
+    const j = await getJSON(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${WBTC}/pools?page=${p}&sort=h24_volume_usd_desc`);
+    if (!j.data?.length) break;
+    for (const d of j.data) {
+      const a = d.attributes, dex = d.relationships.dex.data.id, base = d.relationships.base_token.data.id.replace("solana_", ""), quote = d.relationships.quote_token.data.id.replace("solana_", "");
+      if (dex === "pumpswap" && quote === WBTC) pools.push({ pool: a.address, base, liq: +a.reserve_in_usd, created: a.pool_created_at });
+    }
+  }
+  const recent = pools.filter(p => Date.now() - new Date(p.created).getTime() < 74 * 3600e3);
+  if (!recent.length) return [];
+  const toks = await getJSON(`https://lite-api.jup.ag/tokens/v2/search?query=${recent.map(p => p.base).join(",")}`);
+  const by = Object.fromEntries(toks.map(t => [t.id, t]));
+  const w = await getJSON(`https://lite-api.jup.ag/tokens/v2/search?query=${WBTC}`).catch(() => null);
+  if (w?.[0]?.usdPrice) btcUsd = w[0].usdPrice;
+  return recent.map(p => {
+    const t = by[p.base]; if (!t || t.graduatedPool !== p.pool || !t.graduatedAt) return null;
+    return { sym: t.symbol, ca: t.id, pool: p.pool, gradAt: t.graduatedAt, hAgo: (Date.now() - new Date(t.graduatedAt).getTime()) / 3600e3, org: t.organicScore ?? 0, liq: p.liq || t.liquidity || 0, mcap: t.mcap || 0 };
+  }).filter(c => c && c.hAgo <= 72);
+}
+
+/* ---------- the rule ---------- */
+function checks(c) {
+  return { age: c.hAgo <= RULE.maxAgeH, org: c.org >= RULE.minOrg, liq: c.liq >= RULE.minLiq, mcap: c.mcap >= RULE.minMcap };
+}
+function verdict(c, mined) {
+  if (mined.has(c.ca)) return { cls: "done", label: "Mined", note: "block " + mined.get(c.ca) };
+  const k = checks(c);
+  if (!k.age) return { cls: "old", label: "Too old", note: `bonded ${Math.round(c.hAgo)} h ago` };
+  if (!k.org) return { cls: "off", label: "Filtered", note: c.org ? `organic ${Math.round(c.org)}` : "no organic score" };
+  if (!k.liq) return { cls: "off", label: "Filtered", note: "thin pool" };
+  if (!k.mcap) return { cls: "off", label: "Filtered", note: `${btc(c.mcap)} mcap` };
+  return { cls: "next", label: "Next block", note: `${btc(c.mcap)} mcap` };
+}
+
+/* ---------- render ---------- */
+function render(coins, rig, src) {
+  const blocks = rig?.blocks || [];
+  const mined = new Map(blocks.map(b => [b.ca, b.n]));
+  const rows = [...coins].sort((a, b) => a.hAgo - b.hAgo).map(c => ({ ...c, v: verdict(c, mined) }));
+  const next = rows.filter(r => r.v.cls === "next");
+  const in24 = rows.filter(r => r.hAgo <= 24).length;
+  $("#board-meta").textContent = `${in24} bonded in 24 h, ${next.length} ${next.length === 1 ? "passes" : "pass"}`;
+
+  const slots = 24;
+  $("#sockets").innerHTML = `<div class="scan" aria-hidden="true"></div>` + rows.slice(0, slots).map(r =>
+    `<a class="chip ${r.v.cls}" href="https://pump.fun/coin/${esc(r.ca)}" target="_blank" rel="noopener" title="${esc(r.sym)} ${esc(r.ca)}"><span class="t">${esc(r.sym)}</span><span class="m">${esc(r.v.note)}</span></a>`
+  ).join("") + Array.from({ length: Math.max(0, slots - rows.length) }, () => `<div class="chip empty" aria-hidden="true"></div>`).join("");
+
+  // meters
+  const fees = rig?.feesInSats || 0, deployed = blocks.reduce((s, b) => s + (b.sats || 0), 0);
+  $("#m-fees").innerHTML = odo(fees, 8) + "<small>sats</small>";
+  $("#m-blocks").innerHTML = odo(blocks.length, 4);
+  $("#m-sats").innerHTML = odo(deployed, 8) + "<small>sats</small>";
+  $("#w-fees").textContent = sats(fees) + " sats";
+  $("#w-coins").textContent = new Set(blocks.map(b => b.ca)).size;
+
+  // tape: last mined blocks, then what is next
+  const recentBlocks = blocks.slice(-3).map(b => `<a class="block mined" href="https://solscan.io/tx/${esc(b.tx)}" target="_blank" rel="noopener"><div class="h"><b>Block ${b.n}</b><span>${sats(b.sats)} sats</span></div><p>${esc(b.sym)}, ${ago((Date.now() - new Date(b.at).getTime()) / 3600e3)}</p></a>`);
+  const n0 = blocks.length;
+  const queued = next.slice(0, 3).map((r, i) => `<div class="block ${i === 0 ? "next" : ""}"><div class="h"><b>Block ${n0 + i + 1}</b><span>${i === 0 ? "Next" : "Queued"}</span></div><p>${esc(r.sym)}, bonded ${ago(r.hAgo)}</p></div>`);
+  queued.push(`<div class="block wait"><div class="h"><b>Block ${n0 + next.slice(0, 3).length + 1}</b><span>Waiting</span></div><p>The next WBTC coin that bonds</p></div>`);
+  $("#chain").innerHTML = [...recentBlocks, ...queued].join('<i class="link" aria-hidden="true"></i>');
+
+  // feed
+  if (!blocks.length) {
+    $("#feed").innerHTML = `<div class="empty-state"><span class="cube">1</span><div><b>Block 1 is mined with the first WBTC from fees.</b><p>The rig claims and buys every few minutes. ${next.length ? `First in line: ${next.map(r => esc(r.sym)).join(", ")}.` : "Right now no coin passes the rule, so the WBTC waits for the next bond."}</p></div></div>`;
+  } else {
+    $("#feed").innerHTML = `<table class="feed num"><thead><tr><th>Block</th><th>Coin</th><th class="r">Paid</th><th class="r">Received</th><th class="r">When</th></tr></thead><tbody>${[...blocks].reverse().map(b => `<tr><td class="n">#${b.n}</td><td class="c"><b>${esc(b.sym)}</b><span class="hash">${esc(short(b.ca))}</span></td><td class="r amt">${sats(b.sats)} sats</td><td class="r amt">${b.tokens ? Math.round(b.tokens).toLocaleString("en-US") + " " + esc(b.sym) : ""}</td><td class="r when"><a class="tx" href="https://solscan.io/tx/${esc(b.tx)}" target="_blank" rel="noopener">${ago((Date.now() - new Date(b.at).getTime()) / 3600e3)}</a></td></tr>`).join("")}</tbody></table>`;
+  }
+
+  // console
+  const mark = (ok, txt) => `<td class="${ok ? "ok" : "no"}">${txt}</td>`;
+  $("#console tbody").innerHTML = rows.map(r => { const k = checks(r); return `<tr class="${r.v.cls === "next" ? "is-next" : ""}"><td class="k"><b>${esc(r.sym)}</b><span class="hash">${esc(short(r.ca))}</span></td>${mark(k.age, ago(r.hAgo))}${mark(k.org, r.org ? Math.round(r.org) : "none")}${mark(k.liq, btc(r.liq))}${mark(k.mcap, btc(r.mcap))}<td class="v ${r.v.cls}">${r.v.label}</td></tr>` }).join("") || `<tr><td colspan="6" style="color:var(--dust)">No coin paired with WBTC has bonded in the last 72 hours.</td></tr>`;
+  $("#console-src").textContent = src;
+}
+
+/* ---------- boot ---------- */
+(async () => {
+  applyConfig();
+  let rig = null;
+  try { rig = await getJSON(CONFIG.data + "?t=" + Math.floor(Date.now() / 60000), 6000) } catch (e) { }
+  if (rig?.btcUsd) btcUsd = rig.btcUsd;
+  // paint at once from what we already have, then go live
+  const seed = rig?.candidates?.length ? rig.candidates : (SNAP?.coins || []);
+  const seedAt = rig?.updated || SNAP?.at;
+  const fresh = c => ({ ...c, hAgo: c.gradAt ? (Date.now() - new Date(c.gradAt).getTime()) / 3600e3 : c.hAgo });
+  render(seed.map(fresh), rig, seedAt ? `Snapshot from ${new Date(seedAt).toLocaleString("en-GB", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })}` : "");
+  const live = async () => {
+    try {
+      const coins = await scanBonds();
+      render(coins, rig, `Live from Jupiter and GeckoTerminal, ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`);
+    } catch (e) { }
+  };
+  await live();
+  setInterval(async () => { try { rig = await getJSON(CONFIG.data + "?t=" + Math.floor(Date.now() / 60000), 6000) } catch (e) { } live() }, 120000);
+})();
+</script>
+</body>
+</html>
