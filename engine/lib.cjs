@@ -40,7 +40,7 @@ async function getJSON(url, opts = {}, tries = 4) {
 async function poolsFromGecko() {
   const pools = [];
   for (let p = 1; p <= 5; p++) {
-    let j; try { j = await getJSON(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${WBTC.toBase58()}/pools?page=${p}&sort=h24_volume_usd_desc`, {}, 3) } catch (e) { break }
+    let j; try { j = await getJSON(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${WBTC.toBase58()}/pools?page=${p}&sort=h24_volume_usd_desc`, {}, 3) } catch (e) { log("geckoterminal:", e.message.slice(0, 80)); break }
     if (!j?.data?.length) break;
     for (const d of j.data) {
       const a = d.attributes, dex = d.relationships.dex.data.id;
@@ -61,7 +61,7 @@ async function poolsFromJupiter() {
     let pairs = []; try { pairs = await getJSON(`https://api.dexscreener.com/tokens/v1/solana/${grads.slice(i, i + 30).map(t => t.id).join(",")}`, {}, 2) } catch (e) { }
     for (const p of pairs) {
       const t = seen[p.baseToken?.address];
-      if (t && p.pairAddress === t.graduatedPool && p.quoteToken?.address === WBTC.toBase58()) pools.push({ pool: p.pairAddress, base: t.id, liq: p.liquidity?.usd || 0, created: t.graduatedAt });
+      if (t && p.dexId === "pumpswap" && p.pairAddress === t.graduatedPool && p.quoteToken?.address === WBTC.toBase58()) pools.push({ pool: p.pairAddress, base: t.id, liq: p.liquidity?.usd || 0, created: t.graduatedAt });
     }
   }
   return pools;
@@ -79,7 +79,7 @@ async function scanBonds() {
   const w = await getJSON(`${JUP}/tokens/v2/search?query=${WBTC.toBase58()}`).catch(() => null);
   const coins = recent.map(p => {
     const t = by[p.base];
-    if (!t || t.graduatedPool !== p.pool || !t.graduatedAt) return null; // only canonical pump.fun graduations
+    if (!t || t.launchpad !== "pump.fun" || t.graduatedPool !== p.pool || !t.graduatedAt) return null; // only canonical pump.fun graduations
     const hAgo = (Date.now() - new Date(t.graduatedAt).getTime()) / 3600e3;
     return { sym: t.symbol, ca: t.id, pool: p.pool, decimals: t.decimals ?? 6, gradAt: t.graduatedAt, hAgo: +hAgo.toFixed(2), org: +(t.organicScore ?? 0).toFixed(1), liq: Math.round(p.liq || t.liquidity || 0), mcap: Math.round(t.mcap || 0) };
   }).filter(c => c && c.hAgo <= 72);
@@ -127,7 +127,7 @@ async function directQuote(coin, amountSats) {
   const q = await getJSON(`${JUP}/swap/v1/quote?inputMint=${WBTC.toBase58()}&outputMint=${coin.ca}&amount=${amountSats}&slippageBps=${CONFIG.slippageBps}&onlyDirectRoutes=true`);
   const hops = q.routePlan || [];
   // the whole point: one hop, through this coin's canonical WBTC pool on PumpSwap
-  if (hops.length !== 1 || hops[0].swapInfo.ammKey !== coin.pool) throw new Error(`no direct route through ${coin.pool}`);
+  if (hops.length !== 1 || hops[0].swapInfo.ammKey !== coin.pool || !/pump/i.test(hops[0].swapInfo.label || "")) throw new Error(`no direct PumpSwap route through ${coin.pool}`);
   return q;
 }
 

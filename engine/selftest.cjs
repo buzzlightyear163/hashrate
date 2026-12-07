@@ -50,14 +50,14 @@ async function simulate(conn, payer, ixs) {
         if (+bal.value.amount >= 2000 && (await conn.getBalance(pk)) > 1e7) { user = pk; held = +bal.value.amount; break }
       } catch (e) { }
     }
-    if (!user) throw new Error("no WBTC wallet found to simulate with");
+    if (!user) { const q = await directQuote(target, 10000); out.buy = { ok: null, skipped: "no wallet holding WBTC to simulate with; direct route checked by quote only", coin: target.sym, route: q.routePlan.map(h => h.swapInfo.label + " " + h.swapInfo.ammKey), impact: q.priceImpactPct }; throw null }
     amount = Math.min(amount, held);
     const q = await directQuote(target, amount);
     const s = await getJSON(`${JUP}/swap/v1/swap`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ quoteResponse: q, userPublicKey: user.toBase58(), wrapAndUnwrapSol: false, dynamicComputeUnitLimit: true }) });
     const tx = VersionedTransaction.deserialize(Buffer.from(s.swapTransaction, "base64"));
     const sim = await conn.simulateTransaction(tx, { sigVerify: false, replaceRecentBlockhash: true });
     out.buy = { ok: !sim.value.err, wallet: user.toBase58(), err: sim.value.err, coin: target.sym, pool: target.pool, route: q.routePlan.map(h => h.swapInfo.label + " " + h.swapInfo.ammKey), inSats: q.inAmount, out: q.outAmount, impact: q.priceImpactPct, units: sim.value.unitsConsumed, logs: (sim.value.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 20) };
-  } catch (e) { out.buy = { ok: false, error: e.message } }
+  } catch (e) { if (e) out.buy = { ok: false, error: e.message } }
 
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
   console.log(JSON.stringify(out, null, 1));
