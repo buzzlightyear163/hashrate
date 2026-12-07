@@ -1,5 +1,2 @@
 node_modules/
 state/
-*.png
-!site/*.png
-m1.png
