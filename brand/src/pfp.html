@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#0e0f11}
+.f{width:500px;height:500px;position:relative;overflow:hidden}
+svg{display:block;width:500px;height:500px}
+</style></head>
+<body>
+<!-- A: glossy orange chip on graphite, orange rim light -->
+<div class="f" id="pfp-a">
+<svg viewBox="0 0 500 500">
+  <defs>
+    <radialGradient id="a-bg" cx="38%" cy="62%" r="80%"><stop offset="0" stop-color="#1d1e21"/><stop offset=".6" stop-color="#121315"/><stop offset="1" stop-color="#0a0b0c"/></radialGradient>
+    <linearGradient id="a-body" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffc066"/><stop offset=".42" stop-color="#f7931a"/><stop offset="1" stop-color="#c25f00"/></linearGradient>
+    <linearGradient id="a-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="a-pin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset=".5" stop-color="#9c978e"/><stop offset="1" stop-color="#5d5a55"/></linearGradient>
+    <linearGradient id="a-cut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0d0e"/><stop offset="1" stop-color="#1c1d20"/></linearGradient>
+    <filter id="a-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".7"/><feDropShadow dx="0" dy="0" stdDeviation="26" flood-color="#f7931a" flood-opacity=".45"/></filter>
+    <filter id="a-inset" x="-10%" y="-10%" width="120%" height="120%"><feOffset dy="5"/><feGaussianBlur stdDeviation="3"/><feComposite operator="out" in="SourceGraphic"/><feComponentTransfer><feFuncA type="linear" slope=".9"/></feComponentTransfer><feFlood flood-color="#000"/><feComposite operator="in" in2="SourceAlpha"/><feComposite operator="over" in2="SourceGraphic"/></filter>
+    <filter id="a-glow"><feGaussianBlur stdDeviation="10"/></filter>
+    <clipPath id="a-clip"><rect x="110" y="110" width="280" height="280" rx="46"/></clipPath>
+  </defs>
+  <rect width="500" height="500" fill="url(#a-bg)"/>
+  <!-- rim light, like the site's arc -->
+  <circle cx="250" cy="250" r="200" fill="#f7931a" opacity=".10" filter="url(#a-glow)"/>
+  <!-- pins -->
+  <g fill="url(#a-pin)">
+    <rect x="168" y="76" width="22" height="44" rx="5"/><rect x="239" y="76" width="22" height="44" rx="5"/><rect x="310" y="76" width="22" height="44" rx="5"/>
+    <rect x="168" y="380" width="22" height="44" rx="5"/><rect x="239" y="380" width="22" height="44" rx="5"/><rect x="310" y="380" width="22" height="44" rx="5"/>
+    <rect x="76" y="168" width="44" height="22" rx="5"/><rect x="76" y="310" width="44" height="22" rx="5"/>
+    <rect x="380" y="168" width="44" height="22" rx="5"/><rect x="380" y="310" width="44" height="22" rx="5"/>
+  </g>
+  <!-- body -->
+  <rect x="110" y="110" width="280" height="280" rx="46" fill="url(#a-body)" filter="url(#a-shadow)"/>
+  <g clip-path="url(#a-clip)">
+    <ellipse cx="215" cy="120" rx="230" ry="120" fill="url(#a-gloss)"/>
+    <rect x="110" y="356" width="280" height="40" fill="#8a4200" opacity=".25"/>
+  </g>
+  <rect x="111.5" y="111.5" width="277" height="277" rx="45" fill="none" stroke="#ffd59a" stroke-opacity=".7" stroke-width="3"/>
+  <!-- H, recessed -->
+  <g filter="url(#a-inset)">
+    <path fill="url(#a-cut)" d="M176 166h38a8 8 0 0 1 8 8v54h56v-54a8 8 0 0 1 8-8h38a8 8 0 0 1 8 8v152a8 8 0 0 1-8 8h-38a8 8 0 0 1-8-8v-52h-56v52a8 8 0 0 1-8 8h-38a8 8 0 0 1-8-8V174a8 8 0 0 1 8-8z"/>
+  </g>
+</svg>
+</div>
+
+<!-- B: dark ceramic chip with glowing orange H, on Bitcoin orange -->
+<div class="f" id="pfp-b">
+<svg viewBox="0 0 500 500">
+  <defs>
+    <radialGradient id="b-bg" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#ffb24a"/><stop offset=".55" stop-color="#f7931a"/><stop offset="1" stop-color="#cf6d00"/></radialGradient>
+    <linearGradient id="b-body" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#34363a"/><stop offset=".5" stop-color="#1a1b1e"/><stop offset="1" stop-color="#0c0d0e"/></linearGradient>
+    <linearGradient id="b-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".5" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="b-pin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2307"/><stop offset="1" stop-color="#1a1003"/></linearGradient>
+    <linearGradient id="b-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc674"/><stop offset="1" stop-color="#f08a10"/></linearGradient>
+    <filter id="b-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#5a2a00" flood-opacity=".55"/></filter>
+    <filter id="b-hglow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#f7931a" flood-opacity=".8"/></filter>
+    <clipPath id="b-clip"><rect x="110" y="110" width="280" height="280" rx="46"/></clipPath>
+  </defs>
+  <rect width="500" height="500" fill="url(#b-bg)"/>
+  <g fill="url(#b-pin)" opacity=".85">
+    <rect x="168" y="76" width="22" height="44" rx="5"/><rect x="239" y="76" width="22" height="44" rx="5"/><rect x="310" y="76" width="22" height="44" rx="5"/>
+    <rect x="168" y="380" width="22" height="44" rx="5"/><rect x="239" y="380" width="22" height="44" rx="5"/><rect x="310" y="380" width="22" height="44" rx="5"/>
+    <rect x="76" y="168" width="44" height="22" rx="5"/><rect x="76" y="310" width="44" height="22" rx="5"/>
+    <rect x="380" y="168" width="44" height="22" rx="5"/><rect x="380" y="310" width="44" height="22" rx="5"/>
+  </g>
+  <rect x="110" y="110" width="280" height="280" rx="46" fill="url(#b-body)" filter="url(#b-shadow)"/>
+  <g clip-path="url(#b-clip)"><ellipse cx="210" cy="118" rx="240" ry="118" fill="url(#b-gloss)"/></g>
+  <rect x="111.5" y="111.5" width="277" height="277" rx="45" fill="none" stroke="#5a5d63" stroke-opacity=".8" stroke-width="3"/>
+  <g filter="url(#b-hglow)">
+    <path fill="url(#b-h)" d="M176 166h38a8 8 0 0 1 8 8v54h56v-54a8 8 0 0 1 8-8h38a8 8 0 0 1 8 8v152a8 8 0 0 1-8 8h-38a8 8 0 0 1-8-8v-52h-56v52a8 8 0 0 1-8 8h-38a8 8 0 0 1-8-8V174a8 8 0 0 1 8-8z"/>
+  </g>
+  <rect x="176" y="166" width="46" height="18" rx="8" fill="#fff" opacity=".28"/><rect x="278" y="166" width="46" height="18" rx="8" fill="#fff" opacity=".28"/>
+</svg>
+</div>
+
+<!-- C: flat site mark, orange on graphite -->
+<div class="f" id="pfp-c">
+<svg viewBox="0 0 500 500">
+  <defs><radialGradient id="c-bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1b1c1f"/><stop offset="1" stop-color="#0c0d0e"/></radialGradient>
+  <filter id="c-glow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="30" flood-color="#f7931a" flood-opacity=".35"/></filter></defs>
+  <rect width="500" height="500" fill="url(#c-bg)"/>
+  <g fill="#F7931A">
+    <rect x="170" y="80" width="20" height="44" rx="6"/><rect x="240" y="80" width="20" height="44" rx="6"/><rect x="310" y="80" width="20" height="44" rx="6"/>
+    <rect x="170" y="376" width="20" height="44" rx="6"/><rect x="240" y="376" width="20" height="44" rx="6"/><rect x="310" y="376" width="20" height="44" rx="6"/>
+    <rect x="80" y="170" width="44" height="20" rx="6"/><rect x="80" y="310" width="44" height="20" rx="6"/>
+    <rect x="376" y="170" width="44" height="20" rx="6"/><rect x="376" y="310" width="44" height="20" rx="6"/>
+  </g>
+  <rect x="112" y="112" width="276" height="276" rx="44" fill="#F7931A" filter="url(#c-glow)"/>
+  <g fill="#131415"><rect x="174" y="166" width="48" height="168" rx="9"/><rect x="278" y="166" width="48" height="168" rx="9"/><rect x="226" y="228" width="48" height="44" rx="7"/></g>
+</svg>
+</div>
+</body></html>
