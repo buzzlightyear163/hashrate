@@ -82,7 +82,7 @@ Every block sits on the tape with its transaction, and the rig wallet is public.
 ```
 
 ## Grafik
-- brand/pfp-a.png, pfp-b.png, pfp-c.png (1000×1000), jämförelse: brand/pfp-jamforelse.png
+- Vald pfp: **B** → brand/pfp.png (1000×1000) och brand/pfp-400.png. Övriga alternativ: pfp-a.png, pfp-c.png, jämförelse: pfp-jamforelse.png
 - brand/banner.png (1500×500, nedre vänstra hörnet tomt)
 - brand/launch.jpg (2400×1350, status Live, ingen CA)
 - Källfiler: brand/src/
