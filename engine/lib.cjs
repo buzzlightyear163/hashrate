@@ -21,34 +21,60 @@ const RPC = process.env.RPC_URL || "https://solana-rpc.publicnode.com";
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-async function getJSON(url, opts = {}, tries = 3) {
+async function getJSON(url, opts = {}, tries = 4) {
+  let last;
   for (let i = 0; i < tries; i++) {
     try {
       const r = await fetch(url, { ...opts, headers: { accept: "application/json", ...(opts.headers || {}) } });
-      if (r.status === 429) { await sleep(2500 * (i + 1)); continue }
-      if (!r.ok) throw new Error(`${r.status} ${url.slice(0, 80)}`);
+      if (r.status === 429) { last = new Error("429 " + url.slice(0, 70)); await sleep(4000 * (i + 1)); continue }
+      if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 160)}`);
       return await r.json();
-    } catch (e) { if (i === tries - 1) throw e; await sleep(1200) }
+    } catch (e) { last = e; await sleep(1500) }
   }
+  throw last || new Error("fetch failed " + url.slice(0, 70));
 }
 
-
 /* ---------- 1. scan every WBTC bond ---------- */
-async function scanBonds() {
+// Two independent sources, merged: GeckoTerminal's WBTC pools, and Jupiter's
+// top lists checked against DexScreener. Either one alone is enough to run.
+async function poolsFromGecko() {
   const pools = [];
   for (let p = 1; p <= 5; p++) {
-    const j = await getJSON(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${WBTC.toBase58()}/pools?page=${p}&sort=h24_volume_usd_desc`);
-    if (!j.data?.length) break;
+    let j; try { j = await getJSON(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${WBTC.toBase58()}/pools?page=${p}&sort=h24_volume_usd_desc`, {}, 3) } catch (e) { break }
+    if (!j?.data?.length) break;
     for (const d of j.data) {
       const a = d.attributes, dex = d.relationships.dex.data.id;
       const base = d.relationships.base_token.data.id.replace("solana_", ""), quote = d.relationships.quote_token.data.id.replace("solana_", "");
       if (dex === "pumpswap" && quote === WBTC.toBase58()) pools.push({ pool: a.address, base, liq: +a.reserve_in_usd || 0, created: a.pool_created_at });
     }
-    await sleep(2200); // GeckoTerminal free tier: 30 calls a minute
+    await sleep(2200);
   }
-  const recent = pools.filter(p => Date.now() - new Date(p.created).getTime() < 74 * 3600e3);
-  if (!recent.length) return { coins: [], btcUsd: null };
-  const toks = await getJSON(`${JUP}/tokens/v2/search?query=${recent.map(p => p.base).join(",")}`);
+  return pools;
+}
+async function poolsFromJupiter() {
+  const lists = ["toptrending/1h", "toptrending/6h", "toptrending/24h", "toporganicscore/1h", "toporganicscore/6h", "toporganicscore/24h", "toptraded/6h", "toptraded/24h"];
+  const seen = {};
+  for (const l of lists) { try { for (const t of await getJSON(`${JUP}/tokens/v2/${l}?limit=100`, {}, 2)) seen[t.id] = t } catch (e) { } }
+  const grads = Object.values(seen).filter(t => t.graduatedPool && t.graduatedAt && Date.now() - new Date(t.graduatedAt).getTime() < 74 * 3600e3);
+  const pools = [];
+  for (let i = 0; i < grads.length; i += 30) {
+    let pairs = []; try { pairs = await getJSON(`https://api.dexscreener.com/tokens/v1/solana/${grads.slice(i, i + 30).map(t => t.id).join(",")}`, {}, 2) } catch (e) { }
+    for (const p of pairs) {
+      const t = seen[p.baseToken?.address];
+      if (t && p.pairAddress === t.graduatedPool && p.quoteToken?.address === WBTC.toBase58()) pools.push({ pool: p.pairAddress, base: t.id, liq: p.liquidity?.usd || 0, created: t.graduatedAt });
+    }
+  }
+  return pools;
+}
+async function scanBonds() {
+  const [g, j] = await Promise.all([poolsFromGecko().catch(() => []), poolsFromJupiter().catch(() => [])]);
+  const byBase = {};
+  for (const p of [...j, ...g]) byBase[p.base] = { ...byBase[p.base], ...p }; // GeckoTerminal wins on liquidity when both have it
+  const recent = Object.values(byBase).filter(p => Date.now() - new Date(p.created).getTime() < 74 * 3600e3);
+  const sources = { gecko: g.length, jupiter: j.length };
+  if (!recent.length) return { coins: [], btcUsd: null, sources };
+  const toks = [];
+  for (let i = 0; i < recent.length; i += 90) toks.push(...await getJSON(`${JUP}/tokens/v2/search?query=${recent.slice(i, i + 90).map(p => p.base).join(",")}`));
   const by = Object.fromEntries(toks.map(t => [t.id, t]));
   const w = await getJSON(`${JUP}/tokens/v2/search?query=${WBTC.toBase58()}`).catch(() => null);
   const coins = recent.map(p => {
@@ -57,7 +83,7 @@ async function scanBonds() {
     const hAgo = (Date.now() - new Date(t.graduatedAt).getTime()) / 3600e3;
     return { sym: t.symbol, ca: t.id, pool: p.pool, decimals: t.decimals ?? 6, gradAt: t.graduatedAt, hAgo: +hAgo.toFixed(2), org: +(t.organicScore ?? 0).toFixed(1), liq: Math.round(p.liq || t.liquidity || 0), mcap: Math.round(t.mcap || 0) };
   }).filter(c => c && c.hAgo <= 72);
-  return { coins, btcUsd: w?.[0]?.usdPrice || null };
+  return { coins, btcUsd: w?.[0]?.usdPrice || null, sources };
 }
 const passes = c => c.hAgo <= RULE.maxAgeH && c.org >= RULE.minOrg && c.liq >= RULE.minLiqUsd && c.mcap >= RULE.minMcapUsd;
 

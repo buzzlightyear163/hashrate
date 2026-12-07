@@ -36,23 +36,27 @@ async function simulate(conn, payer, ixs) {
   try {
     const { coins } = await scanBonds();
     const target = coins.filter(passes).sort((a, b) => b.liq - a.liq)[0] || coins.sort((a, b) => b.liq - a.liq)[0];
-    const amount = 10000;
-    const largest = await conn.getTokenLargestAccounts(WBTC, "confirmed");
-    let user = null;
-    for (const a of largest.value.slice(0, 20)) {
-      const info = await conn.getParsedAccountInfo(a.address);
-      const owner = info.value?.data?.parsed?.info?.owner; if (!owner) continue;
-      const pk = new PublicKey(owner);
-      if (!PublicKey.isOnCurve(pk.toBytes())) continue; // a real wallet, not a pool PDA
-      const lamports = await conn.getBalance(pk);
-      if (lamports > 5e7 && +a.amount > amount) { user = pk; break }
+    let amount = 10000;
+    const { getAssociatedTokenAddressSync } = require("@solana/spl-token");
+    let user = null, held = 0;
+    const sigs = await conn.getSignaturesForAddress(new PublicKey(target.pool), { limit: 40 });
+    for (const s of sigs.filter(x => !x.err)) {
+      const raw = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTransaction", params: [s.signature, { maxSupportedTransactionVersion: 1, encoding: "json" }] }) }).then(r => r.json()).catch(() => null);
+      const payer = raw?.result?.transaction?.message?.accountKeys?.[0];
+      if (!payer) continue;
+      const pk = new PublicKey(payer);
+      try {
+        const bal = await conn.getTokenAccountBalance(getAssociatedTokenAddressSync(WBTC, pk, true));
+        if (+bal.value.amount >= 2000 && (await conn.getBalance(pk)) > 1e7) { user = pk; held = +bal.value.amount; break }
+      } catch (e) { }
     }
     if (!user) throw new Error("no WBTC wallet found to simulate with");
+    amount = Math.min(amount, held);
     const q = await directQuote(target, amount);
     const s = await getJSON(`${JUP}/swap/v1/swap`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ quoteResponse: q, userPublicKey: user.toBase58(), wrapAndUnwrapSol: false, dynamicComputeUnitLimit: true }) });
     const tx = VersionedTransaction.deserialize(Buffer.from(s.swapTransaction, "base64"));
     const sim = await conn.simulateTransaction(tx, { sigVerify: false, replaceRecentBlockhash: true });
-    out.buy = { ok: !sim.value.err, err: sim.value.err, coin: target.sym, pool: target.pool, route: q.routePlan.map(h => h.swapInfo.label + " " + h.swapInfo.ammKey), inSats: q.inAmount, out: q.outAmount, impact: q.priceImpactPct, units: sim.value.unitsConsumed, logs: (sim.value.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 20) };
+    out.buy = { ok: !sim.value.err, wallet: user.toBase58(), err: sim.value.err, coin: target.sym, pool: target.pool, route: q.routePlan.map(h => h.swapInfo.label + " " + h.swapInfo.ammKey), inSats: q.inAmount, out: q.outAmount, impact: q.priceImpactPct, units: sim.value.unitsConsumed, logs: (sim.value.logs || []).filter(l => /Instruction:|failed|error/i.test(l)).slice(0, 20) };
   } catch (e) { out.buy = { ok: false, error: e.message } }
 
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1));

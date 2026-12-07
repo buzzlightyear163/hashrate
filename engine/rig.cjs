@@ -25,8 +25,9 @@ function loadState() {
   const state = loadState();
   const run = { at: new Date().toISOString(), notes: [] };
 
-  const { coins, btcUsd } = await scanBonds();
+  const { coins, btcUsd, sources } = await scanBonds();
   if (btcUsd) state.btcUsd = btcUsd;
+  run.sources = sources;
   state.candidates = coins;
   state.rule = RULE;
   state.mint = CONFIG.mint || null;
