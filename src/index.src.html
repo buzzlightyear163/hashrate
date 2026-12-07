@@ -449,12 +449,15 @@ async function poolsFromJupiter() {
   return pools;
 }
 async function scanBonds() {
-  const [g, j] = await Promise.all([poolsFromGecko().catch(() => []), poolsFromJupiter().catch(() => [])]);
+  // GeckoTerminal first; Jupiter's lists only when it is rate limited, to keep each visit light
+  const g = await poolsFromGecko().catch(() => []);
+  const j = g.length ? [] : await poolsFromJupiter().catch(() => []);
   const byBase = {};
   for (const p of [...j, ...g]) byBase[p.base] = { ...byBase[p.base], ...p };
   const recent = Object.values(byBase).filter(p => Date.now() - new Date(p.created).getTime() < 74 * 3600e3);
   if (!recent.length) throw new Error("no sources");
-  const toks = await getJSON(`https://lite-api.jup.ag/tokens/v2/search?query=${recent.map(p => p.base).slice(0, 100).join(",")}`);
+  const q = `https://lite-api.jup.ag/tokens/v2/search?query=${recent.map(p => p.base).slice(0, 100).join(",")}`;
+  const toks = await getJSON(q).catch(async () => { await new Promise(r => setTimeout(r, 2500)); return getJSON(q) });
   const by = Object.fromEntries(toks.map(t => [t.id, t]));
   const w = await getJSON(`https://lite-api.jup.ag/tokens/v2/search?query=${WBTC}`).catch(() => null);
   if (w?.[0]?.usdPrice) btcUsd = w[0].usdPrice;
@@ -539,7 +542,7 @@ function render(coins, rig, src) {
     } catch (e) { }
   };
   await live();
-  setInterval(async () => { try { rig = await getJSON(CONFIG.data + "?t=" + Math.floor(Date.now() / 60000), 6000) } catch (e) { } live() }, 120000);
+  setInterval(async () => { try { rig = await getJSON(CONFIG.data + "?t=" + Math.floor(Date.now() / 60000), 6000) } catch (e) { } live() }, 180000);
 })();
 </script>
 </body>
