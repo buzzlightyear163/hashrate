@@ -8,6 +8,9 @@ $HASHRATE är parad mot WBTC på pump.fun, så alla creator fees kommer i WBTC. 
 - Motor: `engine/` (körs av GitHub Actions var 5:e minut, `.github/workflows/rig.yml`).
 - Data: grenen `data` innehåller `rig.json` (block, fees, kandidater) och `selftest.json`.
 
+CA: `4ac5LwFSdnhQQ1aU7VPB1vNp3UjZhWnPPbZTRxQHpump`  
+Rigg-plånbok: `GeCEtpJFQ97pkHtCAkjZQTNxDZvqxQjxmTxSez6H6GKd`
+
 ## Regeln
 Parad mot WBTC · bondad senaste 24 h · organic score ≥ 55 · likviditet > $10k · mcap > $50k · aldrig köpt förut.
 WBTC delas lika mellan alla coins som klarar regeln när riggen kör. Ett block är max 2 % av poolens likviditet och max 3 % price impact.

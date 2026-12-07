@@ -1,7 +1,12 @@
 {
-  "mint": "",
-  "rig": "",
-  "rule": { "maxAgeH": 24, "minOrg": 55, "minLiqUsd": 10000, "minMcapUsd": 50000 },
+  "mint": "4ac5LwFSdnhQQ1aU7VPB1vNp3UjZhWnPPbZTRxQHpump",
+  "rig": "GeCEtpJFQ97pkHtCAkjZQTNxDZvqxQjxmTxSez6H6GKd",
+  "rule": {
+    "maxAgeH": 24,
+    "minOrg": 55,
+    "minLiqUsd": 10000,
+    "minMcapUsd": 50000
+  },
   "minBlockSats": 5000,
   "maxBlocksPerRun": 6,
   "maxPoolShare": 0.02,

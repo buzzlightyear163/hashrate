@@ -1,6 +1,6 @@
 # HASHRATE – X-kit
 
-Konto med X Premium. Texter på engelska. Byt `[CA]` mot CA:n vid launch och dubbelkolla länken innan något postas.
+Konto med X Premium. Texter på engelska. CA och rigg-plånbok är ifyllda. Dubbelkolla länken innan något postas.
 
 ## Namn, handle, domän
 - Namn: HASHRATE ($HASHRATE) – Mines every Bitcoin coin that bonds.
@@ -8,6 +8,9 @@ Konto med X Premium. Texter på engelska. Byt `[CA]` mot CA:n vid launch och dub
 - Domän: hashraterig.com (ledig 7 dec) · hashraterig.fun · usehashrate.app · hashratesol.com
 - Visningsnamn: HASHRATE
 - Obs: @hashratefun körde en webbläsar-mining-coin med "$HASHRATE" 16 nov (död nu, 31 följare).
+
+CA: 4ac5LwFSdnhQQ1aU7VPB1vNp3UjZhWnPPbZTRxQHpump
+Rigg-plånbok: GeCEtpJFQ97pkHtCAkjZQTNxDZvqxQjxmTxSez6H6GKd
 
 ## Kärnmening
 $HASHRATE is a pump.fun coin paired with WBTC: its creator fees arrive as Bitcoin, and its rig spends them on every WBTC coin that bonds and passes the rule, bought straight in that coin's own WBTC pool.
@@ -44,7 +47,7 @@ Earned in BTC. Spent in BTC.
 ```
 Svar 1 – CA (114 tecken)
 ```text
-CA: [CA]
+CA: 4ac5LwFSdnhQQ1aU7VPB1vNp3UjZhWnPPbZTRxQHpump
 
 Paired with WBTC on pump.fun. This is the only CA.
 ```
@@ -54,7 +57,7 @@ Paired with WBTC on pump.fun. This is the only CA.
 ```text
 Every coin paired with WBTC that bonds on pump.fun gets checked by the rig. The ones that pass get bought with $HASHRATE's creator fees, paid in BTC.
 
-CA: [CA]
+CA: 4ac5LwFSdnhQQ1aU7VPB1vNp3UjZhWnPPbZTRxQHpump
 hashraterig.com
 ```
 2. Dag 1–2 – hashboardet (526 tecken) – bild: skärmdump av hashboardet på sajten
