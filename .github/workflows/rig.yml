@@ -1,17 +1,21 @@
 name: rig
+# GitHub only fires schedules a few times a day on this repo, so each run keeps
+# mining for ~5.5 hours (claim + buy every 2 minutes) and then starts the next
+# run itself. The schedule is only a backup that restarts the chain if it stops.
 on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
 concurrency:
-  group: data-branch
+  group: rig
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
 jobs:
   mine:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,15 +28,23 @@ jobs:
         run: |
           mkdir -p state
           if git fetch -q origin data; then git archive origin/data | tar -x -C state; else echo "no data branch yet"; fi
-      - name: Run the rig
+      - name: Mine (every 2 minutes for ~5.5 hours)
         env:
           RIG_KEY: ${{ secrets.RIG_KEY }}
           RPC_URL: ${{ secrets.RPC_URL }}
-        run: node engine/rig.cjs state/rig.json
-      - name: Publish state to the data branch
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd state
-          git init -q && git checkout -q -b data
-          git add -A
-          git -c user.name="hashrate-rig" -c user.email="rig@users.noreply.github.com" commit -qm "rig run ${{ github.run_id }}"
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+          end=$(( $(date +%s) + 19800 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            node engine/rig.cjs state/rig.json || echo "rig pass failed, trying again next pass"
+            ( cd state && rm -rf .git && git init -q && git checkout -q -b data && git add -A \
+              && git -c user.name="hashrate-rig" -c user.email="rig@users.noreply.github.com" commit -qm "rig $(date -u +%FT%TZ)" \
+              && git push -qf "https://x-access-token:${TOKEN}@github.com/${REPO}.git" data ) || echo "publish failed"
+            sleep 120
+          done
+      - name: Hand over to the next run
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run rig.yml --ref main -R "${{ github.repository }}"

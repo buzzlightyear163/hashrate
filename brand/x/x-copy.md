@@ -9,7 +9,7 @@ Konto med X Premium. Texter på engelska. CA och rigg-plånbok är ifyllda. Dubb
 - Visningsnamn: HASHRATE
 - Obs: @hashratefun körde en webbläsar-mining-coin med "$HASHRATE" 16 nov (död nu, 31 följare).
 
-CA: 4ac5LwFSdnhQQ1aU7VPB1vNp3UjZhWnPPbZTRxQHpump
+CA: 7LubgB7rdnMA8FJv4EjTmcXNz1KCP2j73i5327ZaucXM
 Rigg-plånbok: GeCEtpJFQ97pkHtCAkjZQTNxDZvqxQjxmTxSez6H6GKd
 
 ## Kärnmening
@@ -47,7 +47,7 @@ Earned in BTC. Spent in BTC.
 ```
 Svar 1 – CA (114 tecken)
 ```text
-CA: 4ac5LwFSdnhQQ1aU7VPB1vNp3UjZhWnPPbZTRxQHpump
+CA: 7LubgB7rdnMA8FJv4EjTmcXNz1KCP2j73i5327ZaucXM
 
 Paired with WBTC on pump.fun. This is the only CA.
 ```
@@ -57,7 +57,7 @@ Paired with WBTC on pump.fun. This is the only CA.
 ```text
 Every coin paired with WBTC that bonds on pump.fun gets checked by the rig. The ones that pass get bought with $HASHRATE's creator fees, paid in BTC.
 
-CA: 4ac5LwFSdnhQQ1aU7VPB1vNp3UjZhWnPPbZTRxQHpump
+CA: 7LubgB7rdnMA8FJv4EjTmcXNz1KCP2j73i5327ZaucXM
 hashraterig.com
 ```
 2. Dag 1–2 – hashboardet (526 tecken) – bild: skärmdump av hashboardet på sajten

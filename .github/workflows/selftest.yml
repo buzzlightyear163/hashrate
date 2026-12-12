@@ -5,10 +5,10 @@ on:
     branches: [main]
     paths: ["engine/**", ".github/workflows/selftest.yml"]
 concurrency:
-  group: data-branch
-  cancel-in-progress: false
+  group: selftest
+  cancel-in-progress: true
 permissions:
-  contents: write
+  contents: read
 jobs:
   simulate:
     runs-on: ubuntu-latest
@@ -29,12 +29,9 @@ jobs:
         env:
           RPC_URL: ${{ secrets.RPC_URL }}
         run: node engine/selftest.cjs state/selftest.json
-      - name: Scan once so the site has fresh candidates
-        run: DRY_RUN=1 node engine/rig.cjs state/rig.json
-      - name: Publish to the data branch
-        run: |
-          cd state
-          git init -q && git checkout -q -b data
-          git add -A
-          git -c user.name="hashrate-rig" -c user.email="rig@users.noreply.github.com" commit -qm "selftest ${{ github.run_id }}"
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+      - name: Keep the result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selftest
+          path: state/selftest.json

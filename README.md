@@ -8,7 +8,7 @@ $HASHRATE är parad mot WBTC på pump.fun, så alla creator fees kommer i WBTC. 
 - Motor: `engine/` (körs av GitHub Actions var 5:e minut, `.github/workflows/rig.yml`).
 - Data: grenen `data` innehåller `rig.json` (block, fees, kandidater) och `selftest.json`.
 
-CA: `4ac5LwFSdnhQQ1aU7VPB1vNp3UjZhWnPPbZTRxQHpump`  
+CA: `7LubgB7rdnMA8FJv4EjTmcXNz1KCP2j73i5327ZaucXM`  
 Rigg-plånbok: `GeCEtpJFQ97pkHtCAkjZQTNxDZvqxQjxmTxSez6H6GKd`
 
 ## Regeln

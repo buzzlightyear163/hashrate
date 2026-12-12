@@ -13,7 +13,7 @@ Watch the rig: hashraterig.com
 ```
 Svar 1 – CA (114/280)
 ```text
-CA: 4ac5LwFSdnhQQ1aU7VPB1vNp3UjZhWnPPbZTRxQHpump
+CA: 7LubgB7rdnMA8FJv4EjTmcXNz1KCP2j73i5327ZaucXM
 
 Paired with WBTC on pump.fun. This is the only CA.
 ```
@@ -33,7 +33,7 @@ What's on the site:
 ```text
 Every coin paired with WBTC that bonds on pump.fun gets checked by the rig. The ones that pass get bought with $HASHRATE's creator fees, paid in BTC.
 
-CA: 4ac5LwFSdnhQQ1aU7VPB1vNp3UjZhWnPPbZTRxQHpump
+CA: 7LubgB7rdnMA8FJv4EjTmcXNz1KCP2j73i5327ZaucXM
 hashraterig.com
 ```
 2. Dag 1–2 – hashboardet (278/280) – bild: skärmdump av hashboardet
