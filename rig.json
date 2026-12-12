@@ -1,0 +1,193 @@
+{
+ "version": 1,
+ "feesInSats": 0,
+ "claims": [],
+ "blocks": [],
+ "candidates": [
+  {
+   "sym": "ADAM",
+   "ca": "97FCbGhuZRr8tkAH1YK5A5rLKJXzniRA6oQWizRrETCH",
+   "pool": "AYvh3uiCUGTsrhgzBL6gqCRhbmLCpSqsztyc2qo8Xrhk",
+   "decimals": 6,
+   "gradAt": "2026-12-12T05:56:04Z",
+   "hAgo": 13.37,
+   "org": 74.8,
+   "liq": 44012,
+   "mcap": 220371
+  },
+  {
+   "sym": "QEPE",
+   "ca": "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL",
+   "pool": "ctAdHpqLb6XFdKMjhKHRnv28uP6pe3f66ABUDv7CKhG",
+   "decimals": 6,
+   "gradAt": "2026-12-09T23:20:45Z",
+   "hAgo": 67.96,
+   "org": 69.1,
+   "liq": 45863,
+   "mcap": 183380
+  },
+  {
+   "sym": "MOONCAT",
+   "ca": "HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+   "pool": "1EZ9JtLTgvYYSqkYsmT2ai5EWrd4Ua7Ea7ADy2nN3PH",
+   "decimals": 6,
+   "gradAt": "2026-12-11T01:02:08Z",
+   "hAgo": 42.27,
+   "org": 68,
+   "liq": 38337,
+   "mcap": 146478
+  },
+  {
+   "sym": "BROK",
+   "ca": "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH",
+   "pool": "2hAZAsB63kGThF2BvhoMxoSUGWk8mvkdWudVXGNLLKQ4",
+   "decimals": 6,
+   "gradAt": "2026-12-12T08:11:11Z",
+   "hAgo": 11.12,
+   "org": 58.1,
+   "liq": 4221,
+   "mcap": 4365
+  },
+  {
+   "sym": "BTK",
+   "ca": "E7fEidCc2aY9aBMmjSkN68zCEbbL3rYQQPNrP99KETCH",
+   "pool": "G9ET29gUfT6xadZC5pQiPusnP3rHqwzxYuXBFLszxPX7",
+   "decimals": 6,
+   "gradAt": "2026-12-12T09:15:15Z",
+   "hAgo": 10.05,
+   "org": 49.4,
+   "liq": 3700,
+   "mcap": 3609
+  },
+  {
+   "sym": "PASCAL",
+   "ca": "7pPXXjfi469xU1X5nRVijUBWVuk8ZbSNrJovM5dVETCH",
+   "pool": "9qY2Q6VYUi2a9MHg78Fwm4A5nMpjGzZCcy73kr2N1Yon",
+   "decimals": 6,
+   "gradAt": "2026-12-12T11:09:07Z",
+   "hAgo": 8.15,
+   "org": 47.5,
+   "liq": 6989,
+   "mcap": 9115
+  },
+  {
+   "sym": "FOOLCOIN",
+   "ca": "C1HUv14xJRzUzwZvQmMPE1dpjpkN8911xwzW5PobnSGm",
+   "pool": "HPLKoopgUMQ4fceMxtZTTYfrpmab5syEGCAEeuzKPYkt",
+   "decimals": 6,
+   "gradAt": "2026-12-11T18:07:04Z",
+   "hAgo": 25.18,
+   "org": 49.2,
+   "liq": 4568,
+   "mcap": 4694
+  },
+  {
+   "sym": "BCAT",
+   "ca": "BfYb7sdw9kLajKh4iRdtD4LT2bGgjN5k2MV7mPJ1ETCH",
+   "pool": "D7CrHftnEq3JtXpjYy3LecWYaDp514vEEH7NUUnpxay9",
+   "decimals": 6,
+   "gradAt": "2026-12-11T16:08:28Z",
+   "hAgo": 27.16,
+   "org": 56,
+   "liq": 10917,
+   "mcap": 18328
+  },
+  {
+   "sym": "GOAT",
+   "ca": "34z2ttEEvLrQKssdTWBJomrht7uQXdieHiGCucXHpump",
+   "pool": "EoEvEXhrp3b6Us66kAwvJrkkPCuPYnhCgiCRCfd4nVgA",
+   "decimals": 6,
+   "gradAt": "2026-12-12T08:42:57Z",
+   "hAgo": 10.59,
+   "org": 38,
+   "liq": 2441,
+   "mcap": 2333
+  },
+  {
+   "sym": "Minechy",
+   "ca": "38LpejtCWvS7vcVaZThmhewdTSfaxVuJNgDFf75spump",
+   "pool": "7phc3o2pSpXCw1aA6j3QeDK5sqsKrSCS2iXTkJJaMcVf",
+   "decimals": 6,
+   "gradAt": "2026-12-11T03:14:56Z",
+   "hAgo": 40.05,
+   "org": 52.2,
+   "liq": 7787,
+   "mcap": 8702
+  },
+  {
+   "sym": "FOOL",
+   "ca": "G4UACkXKz47Czs2NF9yBL72a5KUo8XSd1bjDDi6mETCH",
+   "pool": "2PjSpnqGmGenm3MaXrLFTmJXjf4w5kesiZQouvyz6q7V",
+   "decimals": 6,
+   "gradAt": "2026-12-11T16:14:48Z",
+   "hAgo": 27.06,
+   "org": 42.5,
+   "liq": 7577,
+   "mcap": 9183
+  },
+  {
+   "sym": "Engrave",
+   "ca": "5Xj6mbahDa2cBVs37GZ1EchDfSqALBwcTdXDW8vSpump",
+   "pool": "7tR8G8Uh54kLZZbuY65nSJeVKzYrTcEfc6ra5No748jq",
+   "decimals": 6,
+   "gradAt": "2026-12-10T03:33:54Z",
+   "hAgo": 63.74,
+   "org": 42.5,
+   "liq": 14133,
+   "mcap": 29058
+  },
+  {
+   "sym": "SHRINCS",
+   "ca": "4r4ohWwRwi4hnb69BbKuE3yH7P63RtVCywA6CrARpump",
+   "pool": "FV7dYygZZS9vKmZxSeCqUrNNkUXBBCurWaQM2rTqgSNc",
+   "decimals": 6,
+   "gradAt": "2026-12-10T01:02:40Z",
+   "hAgo": 66.26,
+   "org": 48.5,
+   "liq": 11168,
+   "mcap": 15865
+  },
+  {
+   "sym": "QBTC",
+   "ca": "GuLhPtVevAzZqAMAGGU8JpeeykNBFBnGc1Cd4ejaETCH",
+   "pool": "F3FaKz4zxmQzcohtEx6JUVYkJrEV3Emv68pLtK4iNq52",
+   "decimals": 6,
+   "gradAt": "2026-12-10T14:25:08Z",
+   "hAgo": 52.88,
+   "org": 43.8,
+   "liq": 10723,
+   "mcap": 19219
+  },
+  {
+   "sym": "SB",
+   "ca": "BbYjj2mdcWfs7iy5xYhVwhifYAVKk5tg6rD8spTofWdH",
+   "pool": "6RdnmjLxfeVWFMA1LoJjKwSjyoFPck17AUFtPTTg3DsW",
+   "decimals": 6,
+   "gradAt": "2026-12-11T04:44:21Z",
+   "hAgo": 38.56,
+   "org": 0,
+   "liq": 16204,
+   "mcap": 40045
+  }
+ ],
+ "btcUsd": 47734.684367787595,
+ "rule": {
+  "maxAgeH": 24,
+  "minOrg": 55,
+  "minLiqUsd": 10000,
+  "minMcapUsd": 50000
+ },
+ "mint": "7LubgB7rdnMA8FJv4EjTmcXNz1KCP2j73i5327ZaucXM",
+ "rig": "GeCEtpJFQ97pkHtCAkjZQTNxDZvqxQjxmTxSez6H6GKd",
+ "updated": "2026-12-12T19:18:07.031Z",
+ "lastRun": {
+  "at": "2026-12-12T19:17:53.872Z",
+  "notes": [
+   "scan only: rig key or mint not set yet"
+  ],
+  "sources": {
+   "gecko": 22,
+   "jupiter": 3
+  }
+ }
+}
