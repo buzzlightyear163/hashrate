@@ -1,0 +1,105 @@
+{
+ "version": 1,
+ "feesInSats": 0,
+ "claims": [],
+ "blocks": [],
+ "candidates": [
+  {
+   "sym": "Satoshi",
+   "ca": "GwfN3UKvxGE6iBYrqaZP3JtyyjzSFMWMenzSPsgzpump",
+   "pool": "3kTs79DngM9sy6ZSwCr6sJCd4uLY1pNnymFRePzJQDuy",
+   "decimals": 6,
+   "gradAt": "2026-12-16T22:12:21Z",
+   "hAgo": 61.73,
+   "org": 0,
+   "liq": 9107,
+   "mcap": 15125
+  },
+  {
+   "sym": "PEERSWAP",
+   "ca": "2RyufpHpe6XYU93a2eqzwkoCsc8RshSWtKoFRXD6ETCH",
+   "pool": "9a3s9GUHAS4ScWVCTUX2asdnUCFf3XCRXNRPrs6eWUKT",
+   "decimals": 6,
+   "gradAt": "2026-12-18T10:18:31Z",
+   "hAgo": 25.63,
+   "org": 57.6,
+   "liq": 9137,
+   "mcap": 12501
+  },
+  {
+   "sym": "TOYS",
+   "ca": "Gw4Np728nu3buz8PUyDXVGawCiC6A5XoZvKQDsKzYb1M",
+   "pool": "GXVxuppbLpxn9L1qAXr4QXoQPeCUmuLaAoCAkeD8n5mt",
+   "decimals": 6,
+   "gradAt": "2026-12-17T05:46:37Z",
+   "hAgo": 54.16,
+   "org": 38.5,
+   "liq": 23483,
+   "mcap": 72673
+  },
+  {
+   "sym": "PQC",
+   "ca": "4ABYVsSbLq7gHLVo7xtDnqF9HG2bXFYPELytMCzbpump",
+   "pool": "J5PvBKYacM6ggtewJ84EMU3btsSQ2GzqLRBRaAyKW2Dr",
+   "decimals": 6,
+   "gradAt": "2026-12-17T01:10:01Z",
+   "hAgo": 58.77,
+   "org": 41,
+   "liq": 12411,
+   "mcap": 22961
+  },
+  {
+   "sym": "BEANIE",
+   "ca": "jHT5o1s9yMBgjfeGEUAsVxfmLDN6YBKtTL5eMJCpump",
+   "pool": "7w4o9vvZa4iBYBt55jeuibKBtb9FZUs8uojRsM7WuzAW",
+   "decimals": 6,
+   "gradAt": "2026-12-16T19:39:09Z",
+   "hAgo": 64.28,
+   "org": 52.4,
+   "liq": 12911,
+   "mcap": 20599
+  },
+  {
+   "sym": "ORDOK",
+   "ca": "38g8dcuzVFdoKNm61HVjnJp1KTb1mwewQ7sDrsfUETCH",
+   "pool": "38KuReiR4ui8NnXpsh87BczKwQ9NZDbR7gCqKtaTPxvU",
+   "decimals": 6,
+   "gradAt": "2026-12-17T04:40:21Z",
+   "hAgo": 55.26,
+   "org": 42.9,
+   "liq": 9151,
+   "mcap": 13034
+  },
+  {
+   "sym": "SATOSHI",
+   "ca": "5h61bz1Yj4qGGkmESpZQF9Bkob6mJjrpHFYpy6tHETCH",
+   "pool": "EomhS62ZfAbuKQuziB4TU8b6GG95Bw64Xr5GHn2MHz3D",
+   "decimals": 6,
+   "gradAt": "2026-12-17T17:12:05Z",
+   "hAgo": 42.73,
+   "org": 0,
+   "liq": 4485,
+   "mcap": 4912
+  }
+ ],
+ "btcUsd": 47332.0296243382,
+ "rule": {
+  "maxAgeH": 24,
+  "minOrg": 55,
+  "minLiqUsd": 10000,
+  "minMcapUsd": 50000
+ },
+ "mint": "7LubgB7rdnMA8FJv4EjTmcXNz1KCP2j73i5327ZaucXM",
+ "rig": "GeCEtpJFQ97pkHtCAkjZQTNxDZvqxQjxmTxSez6H6GKd",
+ "updated": "2026-12-19T11:56:07.283Z",
+ "lastRun": {
+  "at": "2026-12-19T11:55:54.079Z",
+  "notes": [
+   "scan only: rig key or mint not set yet"
+  ],
+  "sources": {
+   "gecko": 28,
+   "jupiter": 1
+  }
+ }
+}
