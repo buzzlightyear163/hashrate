@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "feesInSats": 0,
+ "claims": [],
+ "blocks": [],
+ "candidates": [
+  {
+   "sym": "ELLIGATOR",
+   "ca": "2oDo36eCTkvgseumFvaxhJJyLzMxbw49bhhNTxNsETCH",
+   "pool": "7SRT6VpULv6rJZ3DXLydEEzf7Nc99osc1Zrt9xcEESdo",
+   "decimals": 6,
+   "gradAt": "2026-12-24T01:05:32Z",
+   "hAgo": 70.39,
+   "org": 0,
+   "liq": 10667,
+   "mcap": 18084
+  }
+ ],
+ "btcUsd": 49235.44448640988,
+ "rule": {
+  "maxAgeH": 24,
+  "minOrg": 55,
+  "minLiqUsd": 10000,
+  "minMcapUsd": 50000
+ },
+ "mint": "7LubgB7rdnMA8FJv4EjTmcXNz1KCP2j73i5327ZaucXM",
+ "rig": "GeCEtpJFQ97pkHtCAkjZQTNxDZvqxQjxmTxSez6H6GKd",
+ "updated": "2026-12-26T23:28:42.098Z",
+ "lastRun": {
+  "at": "2026-12-26T23:28:29.053Z",
+  "notes": [
+   "scan only: rig key or mint not set yet"
+  ],
+  "sources": {
+   "gecko": 20,
+   "jupiter": 0
+  }
+ }
+}
