@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "feesInSats": 0,
+ "claims": [],
+ "blocks": [],
+ "candidates": [
+  {
+   "sym": "SATP",
+   "ca": "8fFuArcnhVPFcqF5tZkh3rMvfZwMbwQsj54xRFA1pump",
+   "pool": "71GvfE8hk84paYq1syyxs9rkQcQ1FtZCk8jLw7hZcYiw",
+   "decimals": 6,
+   "gradAt": "2026-12-30T18:56:01Z",
+   "hAgo": 68.41,
+   "org": 46.2,
+   "liq": 21499,
+   "mcap": 63291
+  }
+ ],
+ "btcUsd": 46733.6713460978,
+ "rule": {
+  "maxAgeH": 24,
+  "minOrg": 55,
+  "minLiqUsd": 10000,
+  "minMcapUsd": 50000
+ },
+ "mint": "7LubgB7rdnMA8FJv4EjTmcXNz1KCP2j73i5327ZaucXM",
+ "rig": "GeCEtpJFQ97pkHtCAkjZQTNxDZvqxQjxmTxSez6H6GKd",
+ "updated": "2027-01-02T15:20:21.343Z",
+ "lastRun": {
+  "at": "2027-01-02T15:20:07.481Z",
+  "notes": [
+   "scan only: rig key or mint not set yet"
+  ],
+  "sources": {
+   "gecko": 25,
+   "jupiter": 0
+  }
+ }
+}

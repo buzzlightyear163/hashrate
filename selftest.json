@@ -1,0 +1,25 @@
+{
+ "at": "2026-12-07T10:06:40.878Z",
+ "rpc": "https://solana-rpc.publicnode.com",
+ "claim": {
+  "ok": true,
+  "err": null,
+  "ixCount": 4,
+  "units": 93408,
+  "logs": [
+   "Program log: Instruction: SweepCreatorFee",
+   "Program log: Instruction: SweepCreatorFee",
+   "Program log: Instruction: CollectCoinCreatorFee",
+   "Program log: Instruction: CollectCreatorFeeV2"
+  ]
+ },
+ "buy": {
+  "ok": null,
+  "skipped": "no wallet holding WBTC to simulate with; direct route checked by quote only",
+  "coin": "Blip",
+  "route": [
+   "Pump.fun Amm 2SsqUyn6b56CVFYPuntD7Yjz9XMZVVjEq6CFySjof46c"
+  ],
+  "impact": "0.0264505291411282055750970994"
+ }
+}
